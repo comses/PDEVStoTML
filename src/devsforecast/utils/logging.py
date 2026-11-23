@@ -32,3 +32,20 @@ def configure_logging(log_file=None, level=logging.INFO):
                   "matplotlib", "h5py", "absl"):
         logging.getLogger(noisy).setLevel(logging.ERROR)
     return root
+
+
+def close_log_files():
+    """Detach and close the file handlers opened by ``configure_logging``.
+
+    A run calls this when it finishes so its log file is not left open. Windows does not
+    allow an open file to be deleted or moved, so otherwise a finished run directory could
+    not be removed while the process that wrote it is still alive.
+    """
+    root = logging.getLogger("devsforecast")
+    for handler in list(root.handlers):
+        if isinstance(handler, logging.FileHandler):
+            root.removeHandler(handler)
+            try:
+                handler.close()
+            except Exception:
+                pass

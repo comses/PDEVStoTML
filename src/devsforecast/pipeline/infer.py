@@ -29,7 +29,7 @@ from devsforecast.models.registry import load_model
 from devsforecast.pipeline.rolling import recursive_forecast, rolling_block_forecast
 from devsforecast.report import artifacts as A
 from devsforecast.report import figures
-from devsforecast.utils.logging import configure_logging, get_logger
+from devsforecast.utils.logging import close_log_files, configure_logging, get_logger
 from devsforecast.utils.runtime import seed_everything
 
 log = get_logger(__name__)
@@ -84,6 +84,14 @@ class InferenceRunner:
     def run(self, input_paths: Iterable[str], models: Optional[Iterable[str]] = None, mode: str = "rolling",
             steps: Optional[int] = None, output_dir: Optional[Path] = None, plots: bool = True,
             tag: Optional[str] = None) -> Path:
+        try:
+            return self._run(input_paths, models, mode, steps, output_dir, plots, tag)
+        finally:
+            close_log_files()
+
+    def _run(self, input_paths: Iterable[str], models: Optional[Iterable[str]] = None, mode: str = "rolling",
+             steps: Optional[int] = None, output_dir: Optional[Path] = None, plots: bool = True,
+             tag: Optional[str] = None) -> Path:
         if mode not in ("rolling", "recursive"):
             raise ValueError("mode must be 'rolling' or 'recursive'")
         stamp = datetime.now().strftime("%Y%m%d_%H%M%S")

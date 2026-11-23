@@ -44,7 +44,7 @@ from devsforecast.pipeline.tuning import tune_and_train
 from devsforecast.report import artifacts as A
 from devsforecast.report import figures
 from devsforecast.utils.hashing import sha256_json
-from devsforecast.utils.logging import configure_logging, get_logger
+from devsforecast.utils.logging import close_log_files, configure_logging, get_logger
 from devsforecast.utils.runtime import environment_versions, seed_everything
 
 log = get_logger(__name__)
@@ -91,6 +91,12 @@ class TrainRunner:
 
     # ------------------------------------------------------------------ run
     def run(self) -> Path:
+        try:
+            return self._run()
+        finally:
+            close_log_files()
+
+    def _run(self) -> Path:
         cfg = self.cfg
         cols = cfg.data.columns
         seed_everything(cfg.protocol.seed)
