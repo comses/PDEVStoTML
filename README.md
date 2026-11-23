@@ -27,7 +27,7 @@ pretrained models for the paper's figure setting.
 ## What it does
 
 ```mermaid
-flowchart TB
+flowchart LR
     A["Simulation output<br/>(CSV / Parquet, one or more runs)"] --> B["YAML config<br/>target, run, time and parameter columns"]
     B --> C{"Representation"}
     C -- "discrete-event" --> D["One step per change of the target<br/>event times kept as inputs"]
