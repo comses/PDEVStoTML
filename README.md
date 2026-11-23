@@ -27,15 +27,27 @@ pretrained models for the paper's figure setting.
 ## What it does
 
 ```mermaid
-flowchart LR
-    A["Simulation output<br/>y_r(t), c_r"] --> B{"Representation ρ"}
-    B -- "E: discrete-event" --> C["one step per change<br/>event times as inputs"]
-    B -- "T: discrete-time" --> D["time segments of Δt<br/>evaluated at change steps"]
-    C --> E["configuration-disjoint split<br/>R_train / R_val / R_test"]
-    D --> E
-    E --> F["residual block forecasting<br/>L look-back → H residuals"]
-    F --> G["7 models + Naive<br/>tuned on R_val"]
-    G --> H["20 measures, size, latency<br/>rankings and reports"]
+flowchart TB
+    A["Simulation output<br/>(CSV / Parquet, one or more runs)"] --> B["YAML config<br/>target, run, time and parameter columns"]
+    B --> C{"Representation"}
+    C -- "discrete-event" --> D["One step per change of the target<br/>event times kept as inputs"]
+    C -- "discrete-time" --> E["Fixed time segments<br/>of length Δt"]
+    D --> F["Split runs by configuration<br/>train / validation / test"]
+    E --> F
+
+    subgraph TRAIN["Training mode"]
+        F --> G["Look-back window of L steps<br/>→ forecast block of H steps"]
+        G --> H["Train and tune forecasting models<br/>deep learning models + Naive baseline"]
+        H --> I["Evaluate on held-out runs<br/>accuracy measures, model size, latency"]
+        I --> J["Reports and model rankings"]
+    end
+
+    subgraph INFER["Inference mode"]
+        K["New simulation output"] --> L["Saved model set"]
+        L --> M["Forecasts of the target"]
+    end
+
+    H -. "saves" .-> L
 ```
 
 * **Two representations** of every run $r$:
