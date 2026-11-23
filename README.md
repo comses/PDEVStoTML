@@ -8,15 +8,15 @@
 
 devs-forecast learns fast surrogate forecasters from the output of a discrete-event
 simulation. It then compares them the way the SIMPAT 2026 paper does: several model
-families, 20 accuracy measures, model size and latency, all on held-out configurations.
+families, 20 accuracy measures, model size and latency, all on sample configurations.
 Given the logged trajectory of a performance target (throughput, turnaround time, a queue
 length, ...), it predicts the next values of a running simulation without running the
 simulation further.
 
-![Discrete-event throughput forecasts of the pretrained models on a held-out MiniFab run](docs/images/forecast_example.png)
+![Discrete-event throughput forecasts of the pretrained models on a MiniFab run](docs/images/forecast_example.png)
 
-*Pretrained TCN and TFT forecasts of the throughput of a held-out MiniFab run
-($P_a=72$, $P_b=45$, $T_w=27$, ramp arrivals). Dashed lines mark the forecast blocks
+*Pretrained TCN and TFT forecasts of the throughput of a MiniFab run
+(P_a=72, P_b=45, T_w=27, ramp arrivals). Dashed lines mark the forecast blocks
 ($L=20$, $H=10$); each block starts from the last observed value.*
 
 The framework is generic. Any simulation that logs a numeric target over simulation time
@@ -38,7 +38,7 @@ flowchart LR
     subgraph TRAIN["Training mode"]
         F --> G["Look-back window of L steps<br/>→ forecast block of H steps"]
         G --> H["Train and tune forecasting models<br/>deep learning models + Naive baseline"]
-        H --> I["Evaluate on held-out runs<br/>accuracy measures, model size, latency"]
+        H --> I["Evaluate on different configuration runs<br/>accuracy measures, model size, latency"]
         I --> J["Reports and model rankings"]
     end
 
