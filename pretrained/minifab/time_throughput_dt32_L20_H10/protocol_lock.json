@@ -1,0 +1,35 @@
+{
+  "representation": "time",
+  "delta_t": 32,
+  "lookback": 20,
+  "horizon": 10,
+  "stride": 10,
+  "evaluation_steps": "change",
+  "duplicate_policy": "first",
+  "initial_value": 0.0,
+  "seed": 42,
+  "split_seed": 42,
+  "validation_fraction": 0.2,
+  "stratified": true,
+  "evaluation_mode": "development",
+  "models": [
+    "Naive",
+    "TCNA",
+    "TCN",
+    "LSTM",
+    "TFT",
+    "Autoformer",
+    "FEDformer",
+    "NBEATSx"
+  ],
+  "tcna_variant": "full",
+  "search_design_version": "discrete-grid-v1_uniform-6-trials_nf2000_keras45",
+  "training_sha256": [
+    "8d1c3cd5ad2bad7019503708903db3aa0f5919f1d255cd70e5e8fcea019ca367"
+  ],
+  "test_sha256": [
+    "7d1421fdf5fd612c3d5a13be3290b8ee9abf9df7074a63c0ef28471784c29e8f"
+  ],
+  "notebook_protocol_lock_sha256": "385217fb14da2414b38e0b7bcdff17b8b80dcc519f36c2fd159900b688c70de4",
+  "lock_sha256": "eb07661382d0e7f937ea517714fef4e3c886d8b18e7b86f06879f67b6af055a9"
+}

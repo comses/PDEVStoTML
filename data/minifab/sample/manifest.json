@@ -1,0 +1,169 @@
+{
+  "source": "subset of the full MiniFab discrete-event logs (all rows of the selected runs)",
+  "files": {
+    "training/throughput.csv.gz": {
+      "source_file": "Training/all_folders_overall_throughput_data.csv",
+      "source_sha256": "8d1c3cd5ad2bad7019503708903db3aa0f5919f1d255cd70e5e8fcea019ca367",
+      "rows": 46138,
+      "runs": 4,
+      "sha256": "b152e47ab38c1e1b0547e18012784993437ffb36dc9be48c84aa4fadeeed2a36",
+      "run_list": [
+        {
+          "run": "vpendya2_8S_pa78_pb30_tw12_1775282617",
+          "scenario": "Ramp",
+          "pa": 78,
+          "pb": 30,
+          "tw": 12,
+          "rows": 20501
+        },
+        {
+          "run": "vpendya2_8S_pa90_pb18_tw36_1775292481",
+          "scenario": "Ramp",
+          "pa": 90,
+          "pb": 18,
+          "tw": 36,
+          "rows": 24702
+        },
+        {
+          "run": "2023-08-18_Cascade_8S_78_30_12",
+          "scenario": "Uniform",
+          "pa": 78,
+          "pb": 30,
+          "tw": 12,
+          "rows": 429
+        },
+        {
+          "run": "2023-08-19_Cascade_8S_90_18_36",
+          "scenario": "Uniform",
+          "pa": 90,
+          "pb": 18,
+          "tw": 36,
+          "rows": 506
+        }
+      ]
+    },
+    "training/turnaround_time.csv.gz": {
+      "source_file": "Training/all_folders_overall_turnaround_data.csv",
+      "source_sha256": "6ef88ab8eca3264e8dee1a520a5a3f1e03ff407acba533634b8ae25ad6337d3e",
+      "rows": 46138,
+      "runs": 4,
+      "sha256": "b89e588798fc0b0a68cd9bf00a28653b62387cbd0ab6a0fcf2f2802fdb640ef2",
+      "run_list": [
+        {
+          "run": "vpendya2_8S_pa78_pb30_tw12_1775282617",
+          "scenario": "Ramp",
+          "pa": 78,
+          "pb": 30,
+          "tw": 12,
+          "rows": 20501
+        },
+        {
+          "run": "vpendya2_8S_pa90_pb18_tw36_1775292481",
+          "scenario": "Ramp",
+          "pa": 90,
+          "pb": 18,
+          "tw": 36,
+          "rows": 24702
+        },
+        {
+          "run": "2023-08-18_Cascade_8S_78_30_12",
+          "scenario": "Uniform",
+          "pa": 78,
+          "pb": 30,
+          "tw": 12,
+          "rows": 429
+        },
+        {
+          "run": "2023-08-19_Cascade_8S_90_18_36",
+          "scenario": "Uniform",
+          "pa": 90,
+          "pb": 18,
+          "tw": 36,
+          "rows": 506
+        }
+      ]
+    },
+    "testing/throughput.csv.gz": {
+      "source_file": "Testing/all_folders_overall_throughput_data.csv",
+      "source_sha256": "7d1421fdf5fd612c3d5a13be3290b8ee9abf9df7074a63c0ef28471784c29e8f",
+      "rows": 49238,
+      "runs": 4,
+      "sha256": "e175ddbf13ae58090d13f4a5c7c492e7d4009d1bce4b16add51135273489467f",
+      "run_list": [
+        {
+          "run": "vpendya2_8S_pa72_pb45_tw27_1775294492",
+          "scenario": "Ramp",
+          "pa": 72,
+          "pb": 45,
+          "tw": 27,
+          "rows": 24586
+        },
+        {
+          "run": "2024-04-25_Cascade_8S_pa72_pb45_tw27",
+          "scenario": "Sinusoidal",
+          "pa": 72,
+          "pb": 45,
+          "tw": 27,
+          "rows": 517
+        },
+        {
+          "run": "krishna_8S_pa72_pb45_tw27_1775460877",
+          "scenario": "Sinusoidal Ramp",
+          "pa": 72,
+          "pb": 45,
+          "tw": 27,
+          "rows": 23618
+        },
+        {
+          "run": "2023-08-19_Cascade_8S_pa72_pb45_tw27",
+          "scenario": "Uniform",
+          "pa": 72,
+          "pb": 45,
+          "tw": 27,
+          "rows": 517
+        }
+      ]
+    },
+    "testing/turnaround_time.csv.gz": {
+      "source_file": "Testing/all_folders_overall_turnaround_data.csv",
+      "source_sha256": "757fbee101b7d580409b350acb6c02d3f85b8224085181d6fb11bad4161f7a25",
+      "rows": 49238,
+      "runs": 4,
+      "sha256": "1d6ace0660f4bec672e9cb824d63a0bc0f236be8ad7c92ba93e1e87e6b1ffad9",
+      "run_list": [
+        {
+          "run": "vpendya2_8S_pa72_pb45_tw27_1775294492",
+          "scenario": "Ramp",
+          "pa": 72,
+          "pb": 45,
+          "tw": 27,
+          "rows": 24586
+        },
+        {
+          "run": "2024-04-25_Cascade_8S_pa72_pb45_tw27",
+          "scenario": "Sinusoidal",
+          "pa": 72,
+          "pb": 45,
+          "tw": 27,
+          "rows": 517
+        },
+        {
+          "run": "krishna_8S_pa72_pb45_tw27_1775460877",
+          "scenario": "Sinusoidal Ramp",
+          "pa": 72,
+          "pb": 45,
+          "tw": 27,
+          "rows": 23618
+        },
+        {
+          "run": "2023-08-19_Cascade_8S_pa72_pb45_tw27",
+          "scenario": "Uniform",
+          "pa": 72,
+          "pb": 45,
+          "tw": 27,
+          "rows": 517
+        }
+      ]
+    }
+  }
+}

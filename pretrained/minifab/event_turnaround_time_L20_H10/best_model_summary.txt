@@ -1,0 +1,5 @@
+Target: turnaroundTime | representation: discrete-event
+Setting: L=20 H=10 seed=42 (imported from the paper's notebook run event_turnaround)
+Evaluation steps: all | test configurations: 36
+Best model (mean MASE): LSTM = 0.5017
+Mean per model: LSTM 0.5017, TCN 0.8239, TCNA 4.1286, NBEATSx 5.9145, TFT 6.1883, Naive 8.7272, Autoformer 8.9289, FEDformer 9.1440

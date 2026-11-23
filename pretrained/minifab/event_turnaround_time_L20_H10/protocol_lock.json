@@ -1,0 +1,35 @@
+{
+  "representation": "event",
+  "delta_t": null,
+  "lookback": 20,
+  "horizon": 10,
+  "stride": 10,
+  "evaluation_steps": "all",
+  "duplicate_policy": "first",
+  "initial_value": 0.0,
+  "seed": 42,
+  "split_seed": 42,
+  "validation_fraction": 0.2,
+  "stratified": false,
+  "evaluation_mode": "development",
+  "models": [
+    "Naive",
+    "TCNA",
+    "TCN",
+    "LSTM",
+    "TFT",
+    "Autoformer",
+    "FEDformer",
+    "NBEATSx"
+  ],
+  "tcna_variant": "full",
+  "search_design_version": "ta-balanced-v1_uniform-6-trials_nf700_keras45",
+  "training_sha256": [
+    "6ef88ab8eca3264e8dee1a520a5a3f1e03ff407acba533634b8ae25ad6337d3e"
+  ],
+  "test_sha256": [
+    "757fbee101b7d580409b350acb6c02d3f85b8224085181d6fb11bad4161f7a25"
+  ],
+  "notebook_protocol_lock_sha256": "f38b268314f995ca25423f601a943c899d85e2656ca1be8905660243368f72c0",
+  "lock_sha256": "32949613318e66c594f322e08b24d96311786d170f249facd5182824314ac600"
+}

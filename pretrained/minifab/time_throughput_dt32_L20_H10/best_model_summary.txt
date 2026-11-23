@@ -1,0 +1,5 @@
+Target: throughput | representation: discrete-time (Delta t = 32)
+Setting: L=20 H=10 seed=42 (imported from the paper's notebook run time_throughput)
+Evaluation steps: change | test configurations: 36
+Best model (mean MASE): NBEATSx = 1.4656
+Mean per model: NBEATSx 1.4656, FEDformer 1.5682, Autoformer 1.6069, TFT 1.6769, LSTM 1.6775, TCNA 1.6776, TCN 1.6777, Naive 1.6781

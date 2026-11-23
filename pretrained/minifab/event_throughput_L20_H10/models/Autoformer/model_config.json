@@ -1,0 +1,37 @@
+{
+  "name": "Autoformer",
+  "family": "neuralforecast",
+  "config": {
+    "hidden_size": 64,
+    "dropout": 0.05,
+    "learning_rate": 0.0005,
+    "max_steps": 700,
+    "moving_average": 3
+  },
+  "context": {
+    "lookback": 20,
+    "horizon": 10,
+    "stride": 10,
+    "n_dynamic": 3,
+    "n_static": 7,
+    "has_future_time": true,
+    "seed": 42,
+    "dynamic_cols": [
+      "target_scaled",
+      "time_scaled",
+      "history_available"
+    ],
+    "static_scaled_cols": [
+      "pa_scaled",
+      "pb_scaled",
+      "tw_scaled",
+      "lotSize_scaled",
+      "repairType_scaled",
+      "sine_scaled",
+      "ramp_scaled"
+    ],
+    "zero_residual_standardized": -0.8332544494496549,
+    "tcna_variant": "full"
+  },
+  "imported_from": "event_throughput/model_artifacts"
+}

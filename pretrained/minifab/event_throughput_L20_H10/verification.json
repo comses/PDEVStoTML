@@ -1,0 +1,65 @@
+{
+  "training_file_sha256_matches_notebook": true,
+  "test_file_sha256_matches_notebook": true,
+  "split_matches_sequences": true,
+  "refit_scalers_max_relative_difference": {
+    "target_min_max": 0.0,
+    "static_mean_scale": 0.0,
+    "residual_mean_std": 0.0,
+    "time_mean_scale": 1.3390878133226152e-16
+  },
+  "forecast_rows_matched": true,
+  "actual_values_max_abs_difference": 0.0,
+  "forecast_max_abs_difference_relative_to_training_range": {
+    "Autoformer": 0.00012137859651229125,
+    "FEDformer": 1.6915796699783073e-05,
+    "LSTM": 2.759242518871625e-05,
+    "NBEATSx": 8.302204374414048e-05,
+    "Naive": 3.004372435241776e-08,
+    "TCN": 3.923553338385763e-05,
+    "TCNA": 5.010504108143817e-05,
+    "TFT": 1.648030663165222e-05
+  },
+  "mean_mase": {
+    "Naive": {
+      "devs_forecast": 5.017333239052947,
+      "notebook": 5.01733323113666,
+      "relative_difference": 1.5777878041274854e-09
+    },
+    "TCNA": {
+      "devs_forecast": 1.5505955441796375,
+      "notebook": 1.5504761762103714,
+      "relative_difference": 7.698794157411975e-05
+    },
+    "TCN": {
+      "devs_forecast": 1.4220482323734625,
+      "notebook": 1.422129873150726,
+      "relative_difference": 5.7407399144632806e-05
+    },
+    "LSTM": {
+      "devs_forecast": 1.5325380150931331,
+      "notebook": 1.5326961448919127,
+      "relative_difference": 0.00010317100314149765
+    },
+    "TFT": {
+      "devs_forecast": 1.8137048063407428,
+      "notebook": 1.8131757002418012,
+      "relative_difference": 0.00029181181882763683
+    },
+    "Autoformer": {
+      "devs_forecast": 2.0373562980484667,
+      "notebook": 2.0372388451264616,
+      "relative_difference": 5.765299551701111e-05
+    },
+    "FEDformer": {
+      "devs_forecast": 1.5275882977895057,
+      "notebook": 1.5275699114191348,
+      "relative_difference": 1.2036352793700139e-05
+    },
+    "NBEATSx": {
+      "devs_forecast": 2.2964483391118873,
+      "notebook": 2.2965088121038173,
+      "relative_difference": 2.6332575608371945e-05
+    }
+  }
+}

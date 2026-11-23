@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.gz binary
+*.keras binary
+*.ckpt binary
+*.pkl binary
+*.png binary
+*.parquet binary

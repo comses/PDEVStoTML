@@ -1,0 +1,39 @@
+# MiniFab, discrete-time representation (rho = T), target TA: Problem description 2 of the paper.
+# Time segments of Delta t = 32 min (the largest integer below the 32.39 min minimum inter-event
+# time of turnaround time); no time inputs; evaluation at the change steps.
+# Omega^T = {5, 10, 15, 20} x {5, 10, 15, 20}:
+#   devs-forecast sweep --config configs/minifab/time_turnaround_time.yaml --lookbacks 5,10,15,20 --horizons 5,10,15,20
+# The full MiniFab logs are not in the repository; see data/README.md for where to put them.
+name: minifab_time_turnaround_time
+data:
+  train: ["../../data/minifab/full/training/turnaround_time.csv*"]
+  test: ["../../data/minifab/full/testing/turnaround_time.csv*"]
+  columns:
+    time: time
+    target: turnaroundTime
+    run: sourceRunFolder
+    scenario: sourceTopFolder
+    static: [pa, pb, tw, lotSize, repairType, sine, ramp]   # c_r: P_a, P_b, T_w wafers, lot size, repair type, sinusoidal and ramp flags
+  duplicate_policy: first           # first-value rule for rows that share a timestamp
+  initial_value: 0.0                # y_{r,0}: value of the empty factory
+  target_label: "Turnaround time (min)"
+representation:
+  kind: time
+  delta_t: 32
+  evaluation_steps: change
+protocol:
+  lookback: 20                      # L
+  horizon: 10                       # H
+  seed: 42
+  split_seed: 42
+  validation_fraction: 0.2
+  stratify_by_scenario: true           # every scenario is represented in the validation runs (84 / 24)
+  evaluation_mode: development
+models:
+  include: [TCNA, TCN, LSTM, TFT, Autoformer, FEDformer, NBEATSx]
+  tcna_variant: full
+  keras: {parameter_budget: 75000, trials: 6, tuning_epochs: 45, tuning_patience: 8, final_epochs: 75, final_patience: 12}
+  neuralforecast: {max_steps: 2000, trials: 6}
+output:
+  root: outputs
+  tag: paper

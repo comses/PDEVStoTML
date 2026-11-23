@@ -1,0 +1,5 @@
+Target: turnaroundTime | representation: discrete-time (Delta t = 32)
+Setting: L=20 H=10 seed=42 (imported from the paper's notebook run time_turnaround)
+Evaluation steps: change | test configurations: 36
+Best model (mean MASE): FEDformer = 2.3862
+Mean per model: FEDformer 2.3862, NBEATSx 2.4009, TFT 2.4331, TCN 2.4456, Naive 2.4456, LSTM 2.4456, TCNA 2.4457, Autoformer 2.8639

@@ -1,0 +1,34 @@
+# Template: simulation output with separate training and test files.
+# Copy this file, set the paths and column names, then:
+#   devs-forecast inspect --config my.yaml --input my_training_output.csv   # check parsing, choose Delta t
+#   devs-forecast train --config my.yaml --set models.keras.trials=1        # small budget first
+# Relative paths are resolved against this file's folder, then the working directory; globs are allowed.
+name: my_simulation
+data:
+  train: ["path/to/training_output*.csv"]       # .csv, .csv.gz or .parquet
+  test: ["path/to/test_output*.csv"]
+  columns:
+    time: time                      # simulation time t
+    target: throughput              # logged target y_r(t)
+    run: run_id                     # run identifier r (null: runs are identified by their static covariates)
+    scenario: null                  # optional scenario label (stratified validation split, per-scenario tables)
+    static: [param_a, param_b]      # static covariates c_r, constant within a run
+  duplicate_policy: first           # first | last: which row counts when several share one timestamp
+  initial_value: 0.0                # y_{r,0}: value before the first logged change
+  target_label: "Throughput"
+representation:
+  kind: event                       # event: one step per change (Problem description 1)
+                                    # time: time segments of duration delta_t (Problem description 2)
+  delta_t: auto                     # time only: positive integer, or auto = largest integer below the minimum inter-event time
+  evaluation_steps: auto            # auto: all steps for event, change steps for time
+protocol:
+  lookback: 10                      # L
+  horizon: 5                        # H
+  seed: 42
+  validation_fraction: 0.2
+  stratify_by_scenario: auto
+models:
+  include: [TCNA, TCN, LSTM, TFT, Autoformer, FEDformer, NBEATSx]   # Naive is always evaluated
+output:
+  root: outputs
+  tag: primary

@@ -1,0 +1,30 @@
+# Template: all simulation output in one file.  A share of the configurations (data.test_fraction)
+# is held out as the test set, stratified by scenario when a scenario column exists.
+name: my_simulation
+data:
+  train: ["path/to/simulation_output.csv"]
+  test: []
+  test_fraction: 0.25
+  columns:
+    time: time
+    target: throughput
+    run: run_id
+    scenario: null
+    static: [param_a, param_b]
+  duplicate_policy: first
+  initial_value: 0.0
+representation:
+  kind: time
+  delta_t: auto
+  evaluation_steps: auto
+protocol:
+  lookback: 10
+  horizon: 5
+  seed: 42
+  validation_fraction: 0.2
+  stratify_by_scenario: auto
+models:
+  include: [TCNA, TCN, LSTM, TFT, Autoformer, FEDformer, NBEATSx]
+output:
+  root: outputs
+  tag: primary

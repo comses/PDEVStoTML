@@ -1,0 +1,35 @@
+{
+  "name": "NBEATSx",
+  "family": "neuralforecast",
+  "config": {
+    "hidden_size": 512,
+    "n_blocks": 3,
+    "learning_rate": 0.0001,
+    "max_steps": 2000
+  },
+  "context": {
+    "lookback": 20,
+    "horizon": 10,
+    "stride": 10,
+    "n_dynamic": 2,
+    "n_static": 7,
+    "has_future_time": false,
+    "seed": 42,
+    "dynamic_cols": [
+      "target_scaled",
+      "history_available"
+    ],
+    "static_scaled_cols": [
+      "pa_scaled",
+      "pb_scaled",
+      "tw_scaled",
+      "lotSize_scaled",
+      "repairType_scaled",
+      "sine_scaled",
+      "ramp_scaled"
+    ],
+    "zero_residual_standardized": -0.06119488950228359,
+    "tcna_variant": "full"
+  },
+  "imported_from": "time_turnaround/model_artifacts"
+}

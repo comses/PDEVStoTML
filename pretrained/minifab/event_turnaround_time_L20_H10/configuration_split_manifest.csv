@@ -1,0 +1,145 @@
+configuration_id,split,scenario
+0|54|18|72|0|0|1,train,Ramp
+0|54|18|72|0|1|0,train,Sinusoidal
+0|54|18|72|0|1|1,train,Sinusoidal Ramp
+0|54|18|72|1|0|1,train,Ramp MTBF
+0|54|18|72|1|1|0,train,Sinusoidal MTBF
+0|54|18|72|1|1|1,train,Sinusoidal Ramp MTBF
+0|54|18|72|2|0|0,train,Uniform Processing Steps
+0|54|18|72|2|0|1,train,Ramp Processing Steps
+0|72|0|72|0|0|1,train,Ramp
+0|72|0|72|0|1|0,train,Sinusoidal
+0|72|0|72|0|1|1,train,Sinusoidal Ramp
+0|72|0|72|1|0|0,train,Uniform MTBF
+0|72|0|72|1|0|1,train,Ramp MTBF
+0|72|0|72|1|1|1,train,Sinusoidal Ramp MTBF
+0|72|0|72|2|0|0,train,Uniform Processing Steps
+0|72|0|72|2|0|1,train,Ramp Processing Steps
+0|72|0|72|2|1|0,train,Sinusoidal Processing Steps
+0|72|0|72|2|1|1,train,Sinusoidal Ramp Processing Steps
+120|30|30|180|0|0|0,train,Uniform
+120|30|30|180|0|0|1,train,Ramp
+120|30|30|180|0|1|0,train,Sinusoidal
+120|30|30|180|0|1|1,train,Sinusoidal Ramp
+120|30|30|180|1|0|0,train,Uniform MTBF
+120|30|30|180|1|0|1,train,Ramp MTBF
+120|30|30|180|1|1|1,train,Sinusoidal Ramp MTBF
+120|30|30|180|2|0|0,train,Uniform Processing Steps
+120|30|30|180|2|0|1,train,Ramp Processing Steps
+120|30|30|180|2|1|0,train,Sinusoidal Processing Steps
+120|30|30|180|2|1|1,train,Sinusoidal Ramp Processing Steps
+147|0|33|180|0|0|1,train,Ramp
+147|0|33|180|0|1|0,train,Sinusoidal
+147|0|33|180|0|1|1,train,Sinusoidal Ramp
+147|0|33|180|1|0|0,train,Uniform MTBF
+147|0|33|180|1|0|1,train,Ramp MTBF
+147|0|33|180|1|1|1,train,Sinusoidal Ramp MTBF
+147|0|33|180|2|0|0,train,Uniform Processing Steps
+147|0|33|180|2|1|0,train,Sinusoidal Processing Steps
+147|0|33|180|2|1|1,train,Sinusoidal Ramp Processing Steps
+168|9|15|192|0|0|0,train,Uniform
+168|9|15|192|0|0|1,train,Ramp
+168|9|15|192|0|1|0,train,Sinusoidal
+168|9|15|192|0|1|1,train,Sinusoidal Ramp
+168|9|15|192|1|0|0,train,Uniform MTBF
+168|9|15|192|1|0|1,train,Ramp MTBF
+168|9|15|192|1|1|0,train,Sinusoidal MTBF
+168|9|15|192|1|1|1,train,Sinusoidal Ramp MTBF
+168|9|15|192|2|0|1,train,Ramp Processing Steps
+168|9|15|192|2|1|0,train,Sinusoidal Processing Steps
+168|9|15|192|2|1|1,train,Sinusoidal Ramp Processing Steps
+6|51|3|60|0|0|0,train,Uniform
+6|51|3|60|0|0|1,train,Ramp
+6|51|3|60|0|1|1,train,Sinusoidal Ramp
+6|51|3|60|1|0|0,train,Uniform MTBF
+6|51|3|60|1|0|1,train,Ramp MTBF
+6|51|3|60|1|1|0,train,Sinusoidal MTBF
+6|51|3|60|2|0|0,train,Uniform Processing Steps
+6|51|3|60|2|1|0,train,Sinusoidal Processing Steps
+6|51|3|60|2|1|1,train,Sinusoidal Ramp Processing Steps
+78|30|12|120|0|0|0,train,Uniform
+78|30|12|120|0|0|1,train,Ramp
+78|30|12|120|0|1|0,train,Sinusoidal
+78|30|12|120|0|1|1,train,Sinusoidal Ramp
+78|30|12|120|1|1|0,train,Sinusoidal MTBF
+78|30|12|120|2|1|0,train,Sinusoidal Processing Steps
+90|18|36|144|0|0|0,train,Uniform
+90|18|36|144|0|0|1,train,Ramp
+90|18|36|144|0|1|0,train,Sinusoidal
+90|18|36|144|0|1|1,train,Sinusoidal Ramp
+90|18|36|144|1|0|0,train,Uniform MTBF
+90|18|36|144|1|0|1,train,Ramp MTBF
+90|18|36|144|1|1|0,train,Sinusoidal MTBF
+90|18|36|144|1|1|1,train,Sinusoidal Ramp MTBF
+90|18|36|144|2|0|0,train,Uniform Processing Steps
+90|18|36|144|2|0|1,train,Ramp Processing Steps
+90|18|36|144|2|1|0,train,Sinusoidal Processing Steps
+93|24|39|156|0|0|0,train,Uniform
+93|24|39|156|0|0|1,train,Ramp
+93|24|39|156|0|1|0,train,Sinusoidal
+93|24|39|156|0|1|1,train,Sinusoidal Ramp
+93|24|39|156|1|0|0,train,Uniform MTBF
+93|24|39|156|1|0|1,train,Ramp MTBF
+93|24|39|156|1|1|0,train,Sinusoidal MTBF
+93|24|39|156|1|1|1,train,Sinusoidal Ramp MTBF
+93|24|39|156|2|0|0,train,Uniform Processing Steps
+93|24|39|156|2|0|1,train,Ramp Processing Steps
+93|24|39|156|2|1|1,train,Sinusoidal Ramp Processing Steps
+0|54|18|72|0|0|0,validation,Uniform
+0|54|18|72|1|0|0,validation,Uniform MTBF
+0|54|18|72|2|1|0,validation,Sinusoidal Processing Steps
+0|54|18|72|2|1|1,validation,Sinusoidal Ramp Processing Steps
+0|72|0|72|0|0|0,validation,Uniform
+0|72|0|72|1|1|0,validation,Sinusoidal MTBF
+120|30|30|180|1|1|0,validation,Sinusoidal MTBF
+147|0|33|180|0|0|0,validation,Uniform
+147|0|33|180|1|1|0,validation,Sinusoidal MTBF
+147|0|33|180|2|0|1,validation,Ramp Processing Steps
+168|9|15|192|2|0|0,validation,Uniform Processing Steps
+6|51|3|60|0|1|0,validation,Sinusoidal
+6|51|3|60|1|1|1,validation,Sinusoidal Ramp MTBF
+6|51|3|60|2|0|1,validation,Ramp Processing Steps
+78|30|12|120|1|0|0,validation,Uniform MTBF
+78|30|12|120|1|0|1,validation,Ramp MTBF
+78|30|12|120|1|1|1,validation,Sinusoidal Ramp MTBF
+78|30|12|120|2|0|0,validation,Uniform Processing Steps
+78|30|12|120|2|0|1,validation,Ramp Processing Steps
+78|30|12|120|2|1|1,validation,Sinusoidal Ramp Processing Steps
+90|18|36|144|2|1|1,validation,Sinusoidal Ramp Processing Steps
+93|24|39|156|2|1|0,validation,Sinusoidal Processing Steps
+150|24|18|192|0|0|0,test,Uniform
+150|24|18|192|0|0|1,test,Ramp
+150|24|18|192|0|1|0,test,Sinusoidal
+150|24|18|192|0|1|1,test,Sinusoidal Ramp
+150|24|18|192|1|0|0,test,Uniform MTBF
+150|24|18|192|1|0|1,test,Ramp MTBF
+150|24|18|192|1|1|0,test,Sinusoidal MTBF
+150|24|18|192|1|1|1,test,Sinusoidal Ramp MTBF
+150|24|18|192|2|0|0,test,Uniform Processing Steps
+150|24|18|192|2|0|1,test,Ramp Processing Steps
+150|24|18|192|2|1|0,test,Sinusoidal Processing Steps
+150|24|18|192|2|1|1,test,Sinusoidal Ramp Processing Steps
+3|42|15|60|0|0|0,test,Uniform
+3|42|15|60|0|0|1,test,Ramp
+3|42|15|60|0|1|0,test,Sinusoidal
+3|42|15|60|0|1|1,test,Sinusoidal Ramp
+3|42|15|60|1|0|0,test,Uniform MTBF
+3|42|15|60|1|0|1,test,Ramp MTBF
+3|42|15|60|1|1|0,test,Sinusoidal MTBF
+3|42|15|60|1|1|1,test,Sinusoidal Ramp MTBF
+3|42|15|60|2|0|0,test,Uniform Processing Steps
+3|42|15|60|2|0|1,test,Ramp Processing Steps
+3|42|15|60|2|1|0,test,Sinusoidal Processing Steps
+3|42|15|60|2|1|1,test,Sinusoidal Ramp Processing Steps
+72|45|27|144|0|0|0,test,Uniform
+72|45|27|144|0|0|1,test,Ramp
+72|45|27|144|0|1|0,test,Sinusoidal
+72|45|27|144|0|1|1,test,Sinusoidal Ramp
+72|45|27|144|1|0|0,test,Uniform MTBF
+72|45|27|144|1|0|1,test,Ramp MTBF
+72|45|27|144|1|1|0,test,Sinusoidal MTBF
+72|45|27|144|1|1|1,test,Sinusoidal Ramp MTBF
+72|45|27|144|2|0|0,test,Uniform Processing Steps
+72|45|27|144|2|0|1,test,Ramp Processing Steps
+72|45|27|144|2|1|0,test,Sinusoidal Processing Steps
+72|45|27|144|2|1|1,test,Sinusoidal Ramp Processing Steps

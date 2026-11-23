@@ -1,0 +1,5 @@
+Target: throughput | representation: discrete-event
+Setting: L=20 H=10 seed=42 (imported from the paper's notebook run event_throughput)
+Evaluation steps: all | test configurations: 36
+Best model (mean MASE): TCN = 1.4220
+Mean per model: TCN 1.4220, FEDformer 1.5276, LSTM 1.5325, TCNA 1.5506, TFT 1.8137, Autoformer 2.0374, NBEATSx 2.2964, Naive 5.0173

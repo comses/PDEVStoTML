@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.ipynb_checkpoints/
+
+# Run outputs
+outputs/
+outputs_*/
+lightning_logs/
+*.log
+
+# Full data sets live outside the repository (see data/README.md)
+data/minifab/full/
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+pretrained/**/inference/

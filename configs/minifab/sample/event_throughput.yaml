@@ -1,0 +1,37 @@
+# MiniFab sample, discrete-event representation, target TH.
+# Runs the whole pipeline on the four small sample files in data/minifab/sample/ with tiny
+# training budgets: a check of the installation and a demo, not paper results.
+#   devs-forecast train --config configs/minifab/sample/event_throughput.yaml
+name: sample_event_throughput
+data:
+  train: ["../../../data/minifab/sample/training/throughput.csv.gz"]
+  test: ["../../../data/minifab/sample/testing/throughput.csv.gz"]
+  columns:
+    time: time
+    target: throughput
+    run: sourceRunFolder
+    scenario: sourceTopFolder
+    static: [pa, pb, tw, lotSize, repairType, sine, ramp]   # c_r: P_a, P_b, T_w wafers, lot size, repair type, sinusoidal and ramp flags
+  duplicate_policy: first
+  initial_value: 0.0
+  target_label: "Throughput (wafers/min)"
+representation:
+  kind: event
+  evaluation_steps: all
+protocol:
+  lookback: 20
+  horizon: 10
+  seed: 42
+  validation_fraction: 0.5          # 2 of the 4 sample runs validate
+  stratify_by_scenario: true
+models:
+  include: [TCNA, TCN, LSTM, TFT, Autoformer, FEDformer, NBEATSx]
+  keras: {trials: 1, tuning_epochs: 3, tuning_patience: 2, final_epochs: 3, final_patience: 2}
+  neuralforecast: {max_steps: 20, trials: 1, val_check_steps: 10}
+efficiency:
+  latency_warmup_runs: 2
+  latency_timed_runs: 5
+  latency_batch_sizes: [1, 32]
+output:
+  root: outputs
+  tag: sample

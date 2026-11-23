@@ -1,0 +1,11 @@
+# Conda environment matching the paper's experiments (Python 3.11, TensorFlow 2.18, PyTorch 2.x, NeuralForecast 3.2).
+#   conda env create -f environment.yml && conda activate devs-forecast
+name: devs-forecast
+channels:
+  - conda-forge
+dependencies:
+  - python=3.11
+  - pip
+  - pip:
+      - -r requirements-paper.txt
+      - -e .

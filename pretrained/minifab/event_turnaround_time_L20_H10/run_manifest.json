@@ -1,0 +1,372 @@
+{
+  "framework_version": "1.0.0",
+  "created": "2026-11-22T23:05:58",
+  "run_id": "event_turnaround_time_L20_H10",
+  "name": "minifab_event_turnaround_time",
+  "config": {
+    "name": "minifab_event_turnaround_time",
+    "data": {
+      "train": [
+        "data/minifab/full/training/turnaround_time.csv*"
+      ],
+      "test": [
+        "data/minifab/full/testing/turnaround_time.csv*"
+      ],
+      "columns": {
+        "time": "time",
+        "target": "turnaroundTime",
+        "run": "sourceRunFolder",
+        "scenario": "sourceTopFolder",
+        "static": [
+          "pa",
+          "pb",
+          "tw",
+          "lotSize",
+          "repairType",
+          "sine",
+          "ramp"
+        ]
+      },
+      "duplicate_policy": "first",
+      "initial_value": 0.0,
+      "target_label": "Turnaround time (min)",
+      "test_fraction": 0.0,
+      "known_development_test_sha256": []
+    },
+    "representation": {
+      "kind": "event",
+      "delta_t": "auto",
+      "evaluation_steps": "all"
+    },
+    "protocol": {
+      "lookback": 20,
+      "horizon": 10,
+      "stride": null,
+      "seed": 42,
+      "split_seed": 42,
+      "validation_fraction": 0.2,
+      "stratify_by_scenario": false,
+      "evaluation_mode": "development"
+    },
+    "models": {
+      "include": [
+        "TCNA",
+        "TCN",
+        "LSTM",
+        "TFT",
+        "Autoformer",
+        "FEDformer",
+        "NBEATSx"
+      ],
+      "tcna_variant": "full",
+      "keras": {
+        "parameter_budget": 75000,
+        "batch_size": 256,
+        "tuning_epochs": 45,
+        "tuning_patience": 8,
+        "final_epochs": 75,
+        "final_patience": 12,
+        "reduce_lr_patience": 4,
+        "reduce_lr_factor": 0.5,
+        "min_lr": 1e-06,
+        "clipnorm": 1.0,
+        "trials": 6,
+        "shuffle_buffer": 20000
+      },
+      "neuralforecast": {
+        "max_steps": 700,
+        "trials": 6,
+        "batch_size": 32,
+        "valid_batch_size": 32,
+        "windows_batch_size": 1024,
+        "inference_windows_batch_size": 1024,
+        "val_check_steps": 50,
+        "num_lr_decays": 3,
+        "early_stop_patience_steps": -1
+      },
+      "search_spaces": {}
+    },
+    "metrics": {
+      "mape_floor_fraction": 0.01,
+      "transition_threshold_ratio": 0.05,
+      "primary": "mase"
+    },
+    "efficiency": {
+      "enabled": true,
+      "rolling_repeats_keras": 3,
+      "rolling_repeats_nf": 1,
+      "latency_batch_sizes": [
+        1,
+        16,
+        32,
+        128
+      ],
+      "latency_warmup_runs": 20,
+      "latency_timed_runs": 100
+    },
+    "output": {
+      "root": "outputs",
+      "tag": "paper",
+      "plots": true,
+      "cache_dir": null,
+      "search_design_version": null
+    },
+    "source_path": null
+  },
+  "protocol": {
+    "representation": "event",
+    "delta_t": null,
+    "lookback": 20,
+    "horizon": 10,
+    "stride": 10,
+    "evaluation_steps": "all",
+    "duplicate_policy": "first",
+    "initial_value": 0.0,
+    "seed": 42,
+    "split_seed": 42,
+    "validation_fraction": 0.2,
+    "stratified": false,
+    "evaluation_mode": "development",
+    "models": [
+      "Naive",
+      "TCNA",
+      "TCN",
+      "LSTM",
+      "TFT",
+      "Autoformer",
+      "FEDformer",
+      "NBEATSx"
+    ],
+    "tcna_variant": "full",
+    "search_design_version": "ta-balanced-v1_uniform-6-trials_nf700_keras45",
+    "training_sha256": [
+      "6ef88ab8eca3264e8dee1a520a5a3f1e03ff407acba533634b8ae25ad6337d3e"
+    ],
+    "test_sha256": [
+      "757fbee101b7d580409b350acb6c02d3f85b8224085181d6fb11bad4161f7a25"
+    ],
+    "notebook_protocol_lock_sha256": "f38b268314f995ca25423f601a943c899d85e2656ca1be8905660243368f72c0",
+    "lock_sha256": "32949613318e66c594f322e08b24d96311786d170f249facd5182824314ac600"
+  },
+  "data": {
+    "train_files": [
+      {
+        "path": "all_folders_overall_turnaround_data.csv",
+        "sha256": "6ef88ab8eca3264e8dee1a520a5a3f1e03ff407acba533634b8ae25ad6337d3e",
+        "rows": 1341774,
+        "dropped_non_numeric_rows": 162,
+        "runs": 108
+      }
+    ],
+    "test_files": [
+      {
+        "path": "all_folders_overall_turnaround_data.csv",
+        "sha256": "757fbee101b7d580409b350acb6c02d3f85b8224085181d6fb11bad4161f7a25",
+        "rows": 456313,
+        "dropped_non_numeric_rows": 54,
+        "runs": 36
+      }
+    ],
+    "train_sequences": {
+      "steps": 13839,
+      "runs": 108,
+      "min_inter_event_time": 32.776335117087,
+      "median_inter_event_time": 52.32232514415955,
+      "max_inter_event_time": 9776.10646347943
+    },
+    "test_sequences": {
+      "steps": 4683,
+      "runs": 36,
+      "min_inter_event_time": 32.386587624998356,
+      "median_inter_event_time": 52.98924302315572,
+      "max_inter_event_time": 9680.96100206469
+    }
+  },
+  "split": {
+    "train": 86,
+    "validation": 22,
+    "test": 36
+  },
+  "preprocessors": {
+    "kind": "event",
+    "delta_t": null,
+    "lookback": 20,
+    "horizon": 10,
+    "stride": 10,
+    "dynamic_cols": [
+      "target_scaled",
+      "time_scaled",
+      "history_available"
+    ],
+    "static_cols": [
+      "pa",
+      "pb",
+      "tw",
+      "lotSize",
+      "repairType",
+      "sine",
+      "ramp"
+    ],
+    "target_name": "turnaroundTime",
+    "initial_value": 0.0,
+    "duplicate_policy": "first",
+    "zero_target_scaled": 0.0,
+    "time_zero_scaled": -11.770352180311646,
+    "residual_mean_scaled": 0.005072110753824552,
+    "residual_std_scaled": 0.030684575145197915,
+    "train_target_range": 25591.85563241076,
+    "mape_floor": 255.9185563241076,
+    "mase_denominator_all_steps": 132.34605345806708,
+    "mase_denominator_change_steps": 132.34605345806708,
+    "fit_configurations": 86
+  },
+  "models": {
+    "Naive": {
+      "family": "naive",
+      "config": {},
+      "num_parameters": 0.0,
+      "artifact": "models/Naive/model_config.json",
+      "test_mean_mase": 8.727182405962079
+    },
+    "TCNA": {
+      "family": "keras",
+      "config": {
+        "hidden_units": 20,
+        "decoder_units": 12,
+        "fusion_units": 20,
+        "future_units": 12,
+        "dropout": 0.1,
+        "kernel_size": 3,
+        "encoder_dilations": [
+          1,
+          2,
+          4
+        ],
+        "decoder_dilations": [
+          1,
+          2
+        ],
+        "num_heads": 2,
+        "attention_key_dim": 10,
+        "learning_rate": 0.0005
+      },
+      "num_parameters": 13166.0,
+      "artifact": "models/TCNA/tcna_best.keras",
+      "validation_mase": 6.60858580552821,
+      "test_mean_mase": 4.128625953352127
+    },
+    "TCN": {
+      "family": "keras",
+      "config": {
+        "hidden_units": 32,
+        "dropout": 0.05,
+        "kernel_size": 3,
+        "dilations": [
+          1,
+          2,
+          4,
+          8
+        ],
+        "future_units": 16,
+        "learning_rate": 0.00075
+      },
+      "num_parameters": 25530.0,
+      "artifact": "models/TCN/tcn_best.keras",
+      "validation_mase": 0.7404503098231302,
+      "test_mean_mase": 0.8239131933288913
+    },
+    "LSTM": {
+      "family": "keras",
+      "config": {
+        "hidden_units": 56,
+        "dropout": 0.05,
+        "future_units": 16,
+        "learning_rate": 0.00075
+      },
+      "num_parameters": 21858.0,
+      "artifact": "models/LSTM/lstm_best.keras",
+      "validation_mase": 0.6797617776179119,
+      "test_mean_mase": 0.5017354678555705
+    },
+    "TFT": {
+      "family": "neuralforecast",
+      "config": {
+        "hidden_size": 16,
+        "dropout": 0.1,
+        "learning_rate": 0.0005,
+        "max_steps": 700
+      },
+      "num_parameters": 33707.0,
+      "artifact": "models/TFT/nf_tft",
+      "validation_mase": 6.586787154410009,
+      "test_mean_mase": 6.188252612225229
+    },
+    "Autoformer": {
+      "family": "neuralforecast",
+      "config": {
+        "hidden_size": 32,
+        "dropout": 0.05,
+        "learning_rate": 0.001,
+        "max_steps": 700,
+        "moving_average": 3
+      },
+      "num_parameters": 24001.0,
+      "artifact": "models/Autoformer/nf_autoformer",
+      "validation_mase": 9.481426727638818,
+      "test_mean_mase": 8.92890032028661
+    },
+    "FEDformer": {
+      "family": "neuralforecast",
+      "config": {
+        "hidden_size": 32,
+        "dropout": 0.05,
+        "learning_rate": 0.001,
+        "max_steps": 700,
+        "moving_average": 3
+      },
+      "num_parameters": 27841.0,
+      "artifact": "models/FEDformer/nf_fedformer",
+      "validation_mase": 9.795015804424654,
+      "test_mean_mase": 9.144040657522993
+    },
+    "NBEATSx": {
+      "family": "neuralforecast",
+      "config": {
+        "hidden_size": 256,
+        "n_blocks": 2,
+        "learning_rate": 0.0002,
+        "max_steps": 700
+      },
+      "num_parameters": 197180.0,
+      "artifact": "models/NBEATSx/nf_nbeatsx",
+      "validation_mase": 6.3720433366026406,
+      "test_mean_mase": 5.914529229336858
+    }
+  },
+  "best_model": {
+    "model": "LSTM",
+    "mean_mase": 0.5017354678555705
+  },
+  "naive": {
+    "mean_mase": 8.727182405962079
+  },
+  "imported_from_notebook_run": "event_turnaround",
+  "environment": {
+    "python": "3.11.18",
+    "platform": "Linux-6.18.44-fc-v726-x86_64-with-glibc2.39",
+    "numpy": "1.26.4",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "tensorflow": "2.18.0",
+    "keras": "3.15.1",
+    "keras-tcn": "3.5.7",
+    "torch": "2.13.0",
+    "neuralforecast": "3.2.0",
+    "pytorch-lightning": "2.5.0.post0",
+    "tensorflow_gpus": [],
+    "torch_cuda": false
+  },
+  "timing_seconds": {
+    "total": 42.9
+  }
+}

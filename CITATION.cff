@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use devs-forecast, please cite the paper below."
+title: "devs-forecast: multi-model, multi-metric forecasting of discrete-event simulation trajectories"
+version: 1.0.0
+date-released: 2026-11-23
+license: GPL-3.0-or-later
+repository-code: "https://github.com/comses/PDEVStoTML"
+authors:
+  - family-names: Pendyala
+    given-names: Vamsi Krishna
+    affiliation: Arizona State University
+  - family-names: Sarjoughian
+    given-names: Hessam S.
+    affiliation: Arizona State University
+  - family-names: Yellig
+    given-names: Edward J.
+    affiliation: Intel Corporation
+preferred-citation:
+  type: article
+  title: "A Multi-Model, Multi-Metric Deep Learning Framework for Parallel DEVS Semiconductor Manufacturing Simulation"
+  authors:
+    - family-names: Pendyala
+      given-names: Vamsi Krishna
+    - family-names: Sarjoughian
+      given-names: Hessam S.
+    - family-names: Yellig
+      given-names: Edward J.
+  journal: "Simulation Modelling Practice and Theory"
+  year: 2026
+  notes: "Submitted"
