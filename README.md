@@ -7,8 +7,8 @@
 [![license](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
 DEVS-Forecast learns from the output of a discrete-event simulation. 
-It then compares them the way the SIMPAT 2026 paper does: several model families, 20 accuracy measures, model size and latency, all on sample configurations.
-Given the logged trajectory of a performance target (throughput, turnaround time, a queue length, ...), it predicts the next values of a running simulation without running the simulation further.
+It compares several ML models across multiple accuracy measures, model size, and latency, all on different configurations of a simulation run.
+Given the logged trajectory of a target (e.g., throughput, turnaround time, a queue length, ...), it predicts the next values of a simulation trajectory.
 
 ![Discrete-event throughput forecasts of the pretrained models on a MiniFab run](docs/images/forecast_example.png)
 
@@ -16,10 +16,9 @@ Given the logged trajectory of a performance target (throughput, turnaround time
 (P_a=72, P_b=45, T_w=27, ramp arrivals). Dashed lines mark the forecast blocks
 ($L=20$, $H=10$); each block starts from the last observed value.*
 
-The framework is generic. Any simulation that logs a numeric target over simulation time
-can be used: you name the columns in a YAML file. The MiniFab semiconductor fab
-benchmark from the paper is bundled as an example. It comes with four sample data files and
-pretrained models for the paper's figure setting.
+Any simulation that logs a numeric target over simulation time can be used: the columns are configurable in a YAML file. 
+Intel's MiniFab semiconductor fab is used as the framework testbed. 
+The repository consists of four sample data files and pretrained models for Intel's MiniFab PDEVS simulation model.
 
 ## What it does
 
