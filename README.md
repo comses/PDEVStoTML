@@ -1,4 +1,4 @@
-# DEVS-forecast
+# DEVS-Forecast
 
 **Multi-model, multi-metric forecasting of discrete-event simulation trajectories.**
 
@@ -6,7 +6,7 @@
 ![python](https://img.shields.io/badge/python-3.10%20%7C%203.11%20%7C%203.12-blue)
 [![license](https://img.shields.io/badge/license-GPL--3.0-blue)](LICENSE)
 
-DEVS-forecast learns from the output of a discrete-event simulation. 
+DEVS-Forecast learns from the output of a discrete-event simulation. 
 It then compares them the way the SIMPAT 2026 paper does: several model families, 20 accuracy measures, model size and latency, all on sample configurations.
 Given the logged trajectory of a performance target (throughput, turnaround time, a queue length, ...), it predicts the next values of a running simulation without running the simulation further.
 
