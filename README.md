@@ -22,18 +22,36 @@ The repository consists of four sample data files and pretrained models for Inte
 
 ## What it does
 
+**1. Prepare the data**
+
 ```mermaid
-flowchart TB
-    subgraph PREP["1. Prepare data"]
+flowchart LR
+    A["Simulation output<br/>(CSV / Parquet, one or more runs)"] --> B["YAML config<br/>target, run, time and parameter columns"]
+    B --> C{"Representation"}
+    C -- "discrete-event" --> D["One step per change of the target<br/>event times kept as inputs"]
+    C -- "discrete-time" --> E["Fixed time segments<br/>of length Δt"]
+    D --> F["Split runs by configuration<br/>train / validation / test"]
+    E --> F
+```
+
+**2. Train, evaluate and forecast**
+
+```mermaid
+flowchart LR
+    subgraph TRAIN["Training mode"]
         direction LR
-        A["Simulation<br/>output"] --> B["Event or time<br/>representation"] --> C["Split runs by<br/>configuration"]
+        G["Look-back window of L steps<br/>→ forecast block of H steps"] --> H["Train and tune forecasting models<br/>deep learning models + Naive baseline"]
+        H --> I["Evaluate on different configuration runs<br/>accuracy measures, model size, latency"]
+        I --> J["Reports and model rankings"]
     end
-    subgraph MODEL["2. Train and use models"]
+
+    subgraph INFER["Inference mode"]
         direction LR
-        D["Train and tune<br/>models"] --> E["Evaluate<br/>and rank"]
-        D -. "saved models" .-> F["Forecast new<br/>output"]
+        K["New simulation output"] --> L["Saved model set"]
+        L --> M["Forecasts of the target"]
     end
-    PREP --> MODEL
+
+    H -. "saves" .-> L
 ```
 
 * **Two representations** of every run $r$:
