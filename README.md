@@ -262,5 +262,4 @@ GNU General Public License v3.0 or later (GPL-3.0-or-later); see [LICENSE](LICEN
 
 ## Acknowledgements
 
-Developed at the Arizona Center for Integrative Modeling and Simulation (ACIMS), Arizona
-State University. The MiniFab data come from a Parallel DEVS MiniFab model.
+Developed at the Arizona Center for Integrative Modeling and Simulation (ACIMS), Arizona State University. The MiniFab data come from a Parallel DEVS MiniFab model (H.S. Sarjouhian, F. Fallah, A. Saeidi, E. J. Yellig, 2023, “Transforming Discrete Event Models to Machine Learning Models”, Winter Simulation Conference, accepted, San Antonio, Texas, USA, December 10-13).
